@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main>
+    <h2 class="section-title" th:text="${article.id == null} ? 'Nouvel article' : 'Modifier article'">Article</h2>
+    <section class="panel">
+        <form class="form-grid"
+              th:object="${article}"
+              th:action="${article.id == null} ? @{/editor/articles} : @{/editor/articles/{id}(id=${article.id})}"
+              method="post">
+            <div>
+                <label for="title">Titre</label>
+                <input id="title" th:field="*{title}" required maxlength="180">
+            </div>
+            <div>
+                <label for="categoryId">Categorie</label>
+                <select id="categoryId" name="categoryId" required>
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat.id}"
+                            th:selected="${article.category != null and article.category.id == cat.id}"
+                            th:text="${cat.name}">Categorie</option>
+                </select>
+            </div>
+            <div>
+                <label for="publishedAt">Date de publication</label>
+                <input id="publishedAt" type="datetime-local" th:field="*{publishedAt}">
+            </div>
+            <div>
+                <label for="content">Contenu</label>
+                <textarea id="content" th:field="*{content}" required></textarea>
+            </div>
+            <div class="actions">
+                <button class="btn btn-danger" type="submit">Enregistrer</button>
+                <a class="btn" th:href="@{/editor/articles}">Annuler</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

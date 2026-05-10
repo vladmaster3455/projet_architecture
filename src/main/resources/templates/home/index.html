@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualites Polytechniciennes</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<main>
+    <h2 class="section-title" th:text="${sectionTitle}">Dernieres actualites</h2>
+
+    <div class="empty-state" th:if="${articles.empty}">Aucun article dans cette categorie.</div>
+
+    <div class="articles-list" th:if="${!articles.empty}">
+        <article class="card" th:each="article : ${articles.content}">
+            <h3 class="card-title">
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Titre</a>
+            </h3>
+            <p class="card-excerpt" th:text="${article.excerpt()}">Extrait</p>
+            <div class="card-footer">
+                <span class="card-meta">
+                    <span th:text="${article.category.name}">Categorie</span>
+                    <span> - </span>
+                    <span th:text="${#temporals.format(article.publishedAt, 'dd/MM/yyyy HH:mm')}">Date</span>
+                </span>
+                <a class="card-link" th:href="@{/articles/{id}(id=${article.id})}">Lire la suite</a>
+            </div>
+        </article>
+    </div>
+
+    <div class="pager" th:if="${articles.totalPages > 1}">
+        <a class="btn" th:if="${articles.hasPrevious()}"
+           th:href="${activeCategoryId == null} ? @{/(page=${articles.number - 1})} : @{/categories/{id}/articles(id=${activeCategoryId}, page=${articles.number - 1})}">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Precedent
+        </a>
+        <a class="btn" th:if="${articles.hasNext()}"
+           th:href="${activeCategoryId == null} ? @{/(page=${articles.number + 1})} : @{/categories/{id}/articles(id=${activeCategoryId}, page=${articles.number + 1})}">
+            Suivant
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+        </a>
+    </div>
+</main>
+</body>
+</html>

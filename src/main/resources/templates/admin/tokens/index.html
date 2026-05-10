@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des jetons</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main>
+    <h2 class="section-title">Gestion des jetons SOAP</h2>
+    <section class="panel">
+        <form class="form-grid" th:action="@{/admin/tokens}" method="post">
+            <div>
+                <label for="label">Libelle</label>
+                <input id="label" name="label" required maxlength="120">
+            </div>
+            <button class="btn btn-danger" type="submit">Generer</button>
+        </form>
+    </section>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Libelle</th>
+            <th>Jeton</th>
+            <th>Actif</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="token : ${tokens}">
+            <td th:text="${token.label}">Libelle</td>
+            <td th:text="${token.value}">jeton</td>
+            <td th:text="${token.active} ? 'Oui' : 'Non'">Oui</td>
+            <td>
+                <form th:action="@{/admin/tokens/{id}/delete(id=${token.id})}" method="post">
+                    <button class="btn btn-danger" type="submit">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

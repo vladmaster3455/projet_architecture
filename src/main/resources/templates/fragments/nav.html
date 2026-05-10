@@ -1,0 +1,17 @@
+<nav th:fragment="nav">
+    <div class="nav-inner">
+        <a th:href="@{/}" th:classappend="${activeCategoryId == null} ? 'active'">Accueil</a>
+        <a th:each="cat : ${menuCategories}"
+           th:href="@{/categories/{id}/articles(id=${cat.id})}"
+           th:classappend="${activeCategoryId != null and activeCategoryId == cat.id} ? 'active'"
+           th:text="${cat.name}">Categorie</a>
+        <a sec:authorize="hasAnyRole('EDITOR','ADMIN')" th:href="@{/editor/articles}">Articles</a>
+        <a sec:authorize="hasAnyRole('EDITOR','ADMIN')" th:href="@{/editor/categories}">Categories</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">Utilisateurs</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/tokens}">Jetons</a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Connexion</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+            <button type="submit">Deconnexion</button>
+        </form>
+    </div>
+</nav>

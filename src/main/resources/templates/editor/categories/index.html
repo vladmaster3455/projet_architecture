@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des categories</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main>
+    <h2 class="section-title">Gestion des categories</h2>
+    <section class="panel">
+        <form class="form-grid"
+              th:object="${category}"
+              th:action="${category.id == null} ? @{/editor/categories} : @{/editor/categories/{id}(id=${category.id})}"
+              method="post">
+            <div>
+                <label for="name">Libelle</label>
+                <input id="name" th:field="*{name}" required maxlength="100">
+            </div>
+            <div class="actions">
+                <button class="btn btn-danger" type="submit">Enregistrer</button>
+                <a class="btn" th:href="@{/editor/categories}">Annuler</a>
+            </div>
+        </form>
+    </section>
+    <table>
+        <thead>
+        <tr>
+            <th>Libelle</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cat : ${categories}">
+            <td th:text="${cat.name}">Categorie</td>
+            <td class="actions">
+                <a class="btn" th:href="@{/editor/categories/{id}/edit(id=${cat.id})}">Modifier</a>
+                <form th:action="@{/editor/categories/{id}/delete(id=${cat.id})}" method="post">
+                    <button class="btn btn-danger" type="submit">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

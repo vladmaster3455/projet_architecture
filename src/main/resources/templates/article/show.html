@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${article.title} + ' - Actualites Polytechniciennes'">Article</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
+
+<div class="article-wrapper">
+    <a th:href="@{/}" class="back-btn">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Retour aux actualites
+    </a>
+
+    <div class="article-category" th:text="${article.category.name}">Categorie</div>
+    <h1 class="article-title" th:text="${article.title}">Titre</h1>
+
+    <div class="article-meta">
+        <span th:text="${#temporals.format(article.publishedAt, 'dd/MM/yyyy HH:mm')}">Date</span>
+        <span th:text="${article.category.name}">Categorie</span>
+    </div>
+
+    <div class="article-body" th:text="${article.content}">Contenu</div>
+
+    <hr class="divider">
+
+    <a th:href="@{/}" class="back-btn">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Voir toutes les actualites
+    </a>
+</div>
+</body>
+</html>

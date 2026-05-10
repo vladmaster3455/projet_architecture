@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des utilisateurs</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main>
+    <h2 class="section-title">Gestion des utilisateurs</h2>
+    <section class="panel">
+        <form class="form-grid"
+              th:object="${userForm}"
+              th:action="${userForm.id == null} ? @{/admin/users} : @{/admin/users/{id}(id=${userForm.id})}"
+              method="post">
+            <div>
+                <label for="username">Login</label>
+                <input id="username" th:field="*{username}" required maxlength="80">
+            </div>
+            <div>
+                <label for="fullName">Nom complet</label>
+                <input id="fullName" th:field="*{fullName}" maxlength="120">
+            </div>
+            <div>
+                <label for="password">Mot de passe</label>
+                <input id="password" type="password" th:field="*{password}" th:required="${userForm.id == null}">
+            </div>
+            <div>
+                <label>Roles</label>
+                <label th:each="role : ${roles}" style="font-weight: normal; display: inline-flex; gap: 6px; margin-right: 12px;">
+                    <input type="checkbox" th:field="*{roles}" th:value="${role}" style="width: auto;">
+                    <span th:text="${role}">ROLE</span>
+                </label>
+            </div>
+            <div>
+                <label style="font-weight: normal; display: inline-flex; gap: 6px;">
+                    <input type="checkbox" th:field="*{enabled}" style="width: auto;">
+                    Compte actif
+                </label>
+            </div>
+            <div class="actions">
+                <button class="btn btn-danger" type="submit">Enregistrer</button>
+                <a class="btn" th:href="@{/admin/users}">Annuler</a>
+            </div>
+        </form>
+    </section>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Login</th>
+            <th>Nom</th>
+            <th>Roles</th>
+            <th>Actif</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.username}">login</td>
+            <td th:text="${user.fullName}">nom</td>
+            <td th:text="${user.roles}">roles</td>
+            <td th:text="${user.enabled} ? 'Oui' : 'Non'">Oui</td>
+            <td class="actions">
+                <a class="btn" th:href="@{/admin/users/{id}/edit(id=${user.id})}">Modifier</a>
+                <form th:action="@{/admin/users/{id}/delete(id=${user.id})}" method="post">
+                    <button class="btn btn-danger" type="submit">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

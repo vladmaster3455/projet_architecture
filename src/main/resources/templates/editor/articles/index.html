@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des articles</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/nav :: nav}"></div>
+<main>
+    <h2 class="section-title">Gestion des articles</h2>
+    <p><a class="btn btn-danger" th:href="@{/editor/articles/new}">Nouvel article</a></p>
+    <table>
+        <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Categorie</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="article : ${articles.content}">
+            <td th:text="${article.title}">Titre</td>
+            <td th:text="${article.category.name}">Categorie</td>
+            <td th:text="${#temporals.format(article.publishedAt, 'dd/MM/yyyy HH:mm')}">Date</td>
+            <td class="actions">
+                <a class="btn" th:href="@{/editor/articles/{id}/edit(id=${article.id})}">Modifier</a>
+                <form th:action="@{/editor/articles/{id}/delete(id=${article.id})}" method="post">
+                    <button class="btn btn-danger" type="submit">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
